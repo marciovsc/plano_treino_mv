@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- saved from url=(0053)file:///C:/Users/Marcio/Downloads/forja-treino_5.html -->
+<!-- saved from url=(0053)file:///C:/Users/Marcio/Downloads/forja-treino_6.html -->
 <html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
@@ -254,9 +254,13 @@ async function initApp(){
     sb.auth.onAuthStateChange(function(event, newSession){
       if(!newSession || !newSession.user) return;
       const uidChanged = newSession.user.id !== currentUserId;
+      const wasAnonymous = state.isAnonymous;
       currentUserId = newSession.user.id;
       state.isAnonymous = !!newSession.user.is_anonymous;
       state.userEmail = newSession.user.email || null;
+      if(wasAnonymous && !state.isAnonymous){
+        state.banner = "Conta protegida! Seus dados agora estao vinculados a " + state.userEmail + ".";
+      }
       if(uidChanged){
         loadUserRow(currentUserId).then(render).catch(function(e){ console.warn("Erro ao trocar de conta:", e); });
       } else {
